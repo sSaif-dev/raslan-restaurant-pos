@@ -1,0 +1,11 @@
+// Export all API services for easy import
+export { authAPI } from './authAPI'
+export { productsAPI } from './productsAPI'
+export { categoriesAPI } from './categoriesAPI'
+export { ordersAPI } from './ordersAPI'
+export { customersAPI } from './customersAPI'
+export { driversAPI } from './driversAPI'
+export { callerIdAPI } from './callerIdAPI'
+export { printersAPI } from './printersAPI'
+export { shiftLogAPI } from './shiftLogAPI'
+export { staffSettlementsAPI } from './staffSettlementsAPI'

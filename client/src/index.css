@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+/* Logo Color Palette - Refined for better UI */
+:root {
+  /* Logo Colors */
+  --floral-white: #F8F6EE;
+  --white: #FFFFFF;
+  --spicy-paprika: #E6551C;
+  --rich-mahogany: #491412;
+
+  /* Main Colors - Using logo palette with better contrast */
+  --primary: #E6551C;
+  /* spicy-paprika - vibrant accent */
+  --primary-foreground: #FFFFFF;
+  /* white for contrast */
+
+  /* Global Light Mode Variables */
+  --background: #F3EFE8;
+  --foreground: #2A2522;
+  --card: #FCF9F4;
+  --card-foreground: #2A2522;
+  --card-hover: #F1EADF;
+  --sidebar: #EEE6DA;
+  --sidebar-foreground: #4A3A35;
+  --secondary: #E8DFD2;
+  --secondary-foreground: #4A3A35;
+  --muted: #DDD4C7;
+  --muted-foreground: #7A7168;
+  --border: #DCCFBE;
+  --input: #F8F4ED;
+  --popover: #FBF8F2;
+  --popover-foreground: #2A2522;
+  --accent: #E6551C;
+  --accent-foreground: #FFFFFF;
+  --destructive: #ef4444;
+  --destructive-foreground: #FFFFFF;
+
+  /* Status Colors */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #E6551C;
+
+  /* Charts */
+  --chart-1: #E6551C;
+  --chart-2: #f97316;
+  --chart-3: #f59e0b;
+  --chart-4: #22c55e;
+  --chart-5: #3b82f6;
+
+  --radius: 0.875rem;
+  --ring: var(--primary);
+}
+
+.dark {
+  /* Forced light palette even if "dark" class is present */
+  --background: #F3EFE8;
+  --foreground: #2A2522;
+  --card: #FCF9F4;
+  --card-foreground: #2A2522;
+  --card-hover: #F1EADF;
+  --popover: #FBF8F2;
+  --popover-foreground: #2A2522;
+  --primary: #E6551C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8DFD2;
+  --secondary-foreground: #4A3A35;
+  --muted: #DDD4C7;
+  --muted-foreground: #7A7168;
+  --accent: #E6551C;
+  --accent-foreground: #FFFFFF;
+  --destructive: #ef4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCCFBE;
+  --input: #F8F4ED;
+  --ring: #E6551C;
+  --chart-1: #E6551C;
+  --chart-2: #f97316;
+  --chart-3: #f59e0b;
+  --chart-4: #22c55e;
+  --chart-5: #3b82f6;
+  --sidebar: #EEE6DA;
+  --sidebar-foreground: #4A3A35;
+  --sidebar-primary: #E6551C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E6551C;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #DCCFBE;
+  --sidebar-ring: #E6551C;
+}
+
+@theme inline {
+  --font-sans: "Cairo", "Cairo Fallback", sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-hover: var(--card-hover);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--primary);
+  --color-accent-foreground: var(--primary-foreground);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--primary);
+  --color-sidebar-accent-foreground: var(--primary-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* antialiased for better font rendering */
+  }
+}
+
+/* Custom component classes for the POS system */
+@layer components {
+  .card {
+    @apply bg-card rounded-xl p-4 border border-border/50 shadow-sm transition-shadow duration-300;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium transition-all shadow-md shadow-primary/20 hover:opacity-90 hover:shadow-lg hover:shadow-primary/30 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-foreground px-4 py-2 rounded-lg font-medium border border-border/50 transition-all hover:bg-secondary/80 hover:border-primary/20;
+  }
+
+  .input-field {
+    @apply w-full bg-input border border-border rounded-lg px-4 py-2.5 text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all shadow-sm;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-foreground/80 transition-all hover:bg-primary/10 hover:text-primary hover:shadow-sm;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary/15 text-primary font-semibold hover:bg-primary/20;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide;
+  }
+
+  .badge-success {
+    @apply bg-success/15 text-success border border-success/20;
+  }
+
+  .badge-warning {
+    @apply bg-warning/15 text-warning border border-warning/20;
+  }
+
+  .badge-danger {
+    @apply bg-danger/15 text-danger border border-danger/20;
+  }
+
+  .badge-info {
+    @apply bg-info/15 text-info border border-info/20;
+  }
+}
+
+/* Custom Scrollbar Styles */
+@layer utilities {
+  /* Base scrollbar styles for all scrollable elements */
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--muted);
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+    border: 2px solid var(--muted);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+    filter: brightness(1.2);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background: var(--primary);
+    filter: brightness(0.8);
+  }
+
+  /* Firefox scrollbar styles */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary) var(--muted);
+  }
+
+  /* Specific scrollbar styles for different elements */
+  .sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border: none;
+    opacity: 0.6;
+  }
+
+  .sidebar::-webkit-scrollbar-thumb:hover {
+    opacity: 1;
+  }
+
+  /* Modal scrollbar styles */
+  .modal-content::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .modal-content::-webkit-scrollbar-track {
+    background: var(--card);
+  }
+
+  .modal-content::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border: 1px solid var(--card);
+  }
+
+  /* Table scrollbar styles */
+  .table-container::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .table-container::-webkit-scrollbar-track {
+    background: var(--card);
+  }
+
+  .table-container::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 3px;
+  }
+
+  /* Custom scrollbar utility classes */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-primary {
+    scrollbar-color: var(--primary) var(--muted);
+  }
+
+  .scrollbar-primary::-webkit-scrollbar-thumb {
+    background: var(--primary);
+  }
+
+  .scrollbar-success::-webkit-scrollbar-thumb {
+    background: var(--success);
+  }
+
+  .scrollbar-success {
+    scrollbar-color: var(--success) var(--muted);
+  }
+
+  .scrollbar-danger::-webkit-scrollbar-thumb {
+    background: var(--danger);
+  }
+
+  .scrollbar-danger {
+    scrollbar-color: var(--danger) var(--muted);
+  }
+
+  /* Smooth scrolling */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Delivery Card Specific Styles */
+.delivery-card {
+  @apply transition-all duration-300;
+  border-left-width: 4px;
+}
+
+.delivery-card-pending {
+  border-left-color: var(--warning);
+}
+
+.delivery-card-assigned {
+  border-left-color: var(--info);
+}
+
+.delivery-card-shipped {
+  border-left-color: var(--primary);
+}
+
+.delivery-card-delivered {
+  border-left-color: var(--success);
+}
